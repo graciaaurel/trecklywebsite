@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Barang & Harga - TRECKLY</title>
+
+    <!-- Plugin 1: Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Plugin 2: Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+<body class="page-katalog">
+
+    <!-- NAVBAR (Seragam di Semua Halaman) -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-solid fa-mountain-sun me-2 text-warning"></i>TRECKLY
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tentang.html">Tentang Kami</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="katalog.html">Katalog Barang & Harga</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="artikel.html">Artikel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak.html">Bantuan & Kontak</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button class="btn btn-warning position-relative fw-bold" data-bs-toggle="modal" data-bs-target="#cartModal" onclick="renderCart()">
+                            <i class="fa-solid fa-cart-shopping"></i> Keranjang
+                            <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                0
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER HALAMAN -->
+    <header class="page-header text-center">
+        <div class="container">
+            <span class="badge bg-warning text-dark mb-2 px-3 py-2">GEAR LENGKAP & HARGA TRANSPARAN</span>
+            <h1 class="fw-bold display-5 mb-2">Katalog Barang & Harga</h1>
+            <p class="lead mb-0 mx-auto" style="max-width: 680px;">
+                Pilih perlengkapan outdoor favoritmu ke dalam keranjang, lalu selesaikan pemesanan melalui tombol Keranjang di atas.
+            </p>
+        </div>
+    </header>
+
+    <!-- FILTER KATEGORI & SUB-KATEGORI TAS -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Tombol Filter Kategori Utama -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+                <button class="btn btn-outline-success filter-btn active" onclick="filterProducts('all', this)">Semua Produk</button>
+                <button class="btn btn-outline-success filter-btn" onclick="filterProducts('tenda', this)">Tenda</button>
+                <button class="btn btn-outline-success filter-btn" onclick="filterProducts('tas', this)">Tas</button>
+                <button class="btn btn-outline-success filter-btn" onclick="filterProducts('sepatu', this)">Sepatu Hiking</button>
+                <button class="btn btn-outline-success filter-btn" onclick="filterProducts('trekking-pole', this)">Trekking Pole</button>
+                <button class="btn btn-outline-success filter-btn" onclick="filterProducts('jaket', this)">Jaket</button>
+                <button class="btn btn-outline-success filter-btn" onclick="filterProducts('alat-masak', this)">Alat Masak</button>
+            </div>
+
+            <!-- Sub-filter Khusus Kategori Tas (Hanya muncul saat kategori Tas aktif) -->
+            <div id="tas-subfilter" class="flex-wrap justify-content-center align-items-center gap-2 mb-4" style="display: none;">
+                <span class="small text-muted fw-semibold me-1"><i class="fa-solid fa-bag-shopping me-1 text-success"></i>Pilih Jenis Tas:</span>
+                <button class="btn btn-sm btn-outline-secondary rounded-pill filter-btn" onclick="filterProducts('carrier', this)">Carrier</button>
+                <button class="btn btn-sm btn-outline-secondary rounded-pill filter-btn" onclick="filterProducts('daypack', this)">Daypack</button>
+                <button class="btn btn-sm btn-outline-secondary rounded-pill filter-btn" onclick="filterProducts('hydropack', this)">Hydropack</button>
+            </div>
+
+            <!-- GRID KATALOG PRODUK -->
+            <div class="row g-4" id="product-grid">
+
+                <!-- 1. KATEGORI: TENDA -->
+                <div class="col-sm-6 col-lg-4 product-item" data-category="tenda">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="img/tenda 2p.jpg" class="product-img" alt="Tenda TRECKLY Summit 2P">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-success-subtle text-success align-self-start mb-2">Tenda</span>
+                            <h5 class="card-title fw-bold">Tenda TRECKLY Summit 2P</h5>
+                            <p class="card-text text-muted small">Kapasitas 2 orang, double layer waterproof PU 3000mm, frame alloy ringan tahan angin gunung.</p>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-success">Rp 685.000</span>
+                                <button class="btn btn-cart btn-sm px-3 py-2" onclick="addToCart('Tenda TRECKLY Summit 2P', 685000)">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> + Keranjang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4 product-item" data-category="tenda">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="img/tenda 4p.jpg" class="product-img" alt="Tenda TRECKLY Basecamp 4P">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-success-subtle text-success align-self-start mb-2">Tenda</span>
+                            <h5 class="card-title fw-bold">Tenda TRECKLY Basecamp 4P</h5>
+                            <p class="card-text text-muted small">Kapasitas 4 orang dengan teras luas untuk menyimpan carrier dan logistik saat camping keluarga/tim.</p>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-success">Rp 950.000</span>
+                                <button class="btn btn-cart btn-sm px-3 py-2" onclick="addToCart('Tenda TRECKLY Basecamp 4P', 950000)">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> + Keranjang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. KATEGORI: TAS (CARRIER, DAYPACK, HYDROPACK) -->
+                <div class="col-sm-6 col-lg-4 product-item" data-category="tas carrier">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="img/carrier.jpg" class="product-img" alt="Tas Carrier TRECKLY Everest 60L">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-warning-subtle text-dark align-self-start mb-2">Tas • Carrier</span>
+                            <h5 class="card-title fw-bold">Carrier TRECKLY Everest 60L</h5>
+                            <p class="card-text text-muted small">Backsystem ergonomis dengan torso adjustable, bahan Cordura ripstop kuat, dan sudah termasuk raincover.</p>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-success">Rp 790.000</span>
+                                <button class="btn btn-cart btn-sm px-3 py-2" onclick="addToCart('Carrier TRECKLY Everest 60L', 790000)">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> + Keranjang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4 product-item" data-category="tas daypack">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="img/daypack.jpeg" class="product-img" alt="Daypack TRECKLY Ridge 25L">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-warning-subtle text-dark align-self-start mb-2">Tas • Daypack</span>
+                            <h5 class="card-title fw-bold">Daypack TRECKLY Ridge 25L</h5>
+                            <p class="card-text text-muted small">Ringkas untuk tektok, summit attack, maupun aktivitas harian dengan sirkulasi punggung breathable.</p>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-success">Rp 320.000</span>
+                                <button class="btn btn-cart btn-sm px-3 py-2" onclick="addToCart('Daypack TRECKLY Ridge 25L', 320000)">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> + Keranjang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4 product-item" data-category="tas hydropack">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="img/hydropack.jpeg" class="product-img" alt="Hydropack TRECKLY Trail Vest 10L">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-warning-subtle text-dark align-self-start mb-2">Tas • Hydropack</span>
+                            <h5 class="card-title fw-bold">Hydropack TRECKLY Trail Vest 10L</h5>
+                            <p class="card-text text-muted small">Desain rompi stabil anti guncang untuk trail running & speed hiking, muat water bladder hingga 2 liter.</p>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-success">Rp 275.000</span>
+                                <button class="btn btn-cart btn-sm px-3 py-2" onclick="addToCart('Hydropack TRECKLY Trail Vest 10L', 275000)">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> + Keranjang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. KATEGORI: SEPATU HIKING -->
+                <div class="col-sm-6 col-lg-4 product-item" data-category="sepatu">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="img/sepatu.jpeg" class="product-img" alt="Sepatu Hiking TRECKLY Terra Mid">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-info-subtle text-dark align-self-start mb-2">Sepatu Hiking</span>
+                            <h5 class="card-title fw-bold">Sepatu Hiking TRECKLY Terra Mid</h5>
+                            <p class="card-text text-muted small">Potongan mid-cut pelindung pergelangan kaki, outsole karet grip tajam anti licin di jalur tanah & bebatuan.</p>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-success">Rp 560.000</span>
+                                <button class="btn btn-cart btn-sm px-3 py-2" onclick="addToCart('Sepatu Hiking TRECKLY Terra Mid', 560000)">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> + Keranjang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. KATEGORI: TREKKING POLE -->
+                <div class="col-sm-6 col-lg-4 product-item" data-category="trekking-pole">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="img/trekking pole.jpeg" class="product-img" alt="Trekking Pole TRECKLY Carbon Pro">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-secondary-subtle text-dark align-self-start mb-2">Trekking Pole</span>
+                            <h5 class="card-title fw-bold">Trekking Pole TRECKLY Aero 7075</h5>
+                            <p class="card-text text-muted small">Aluminium Alloy 7075 super ringan, sistem pengunci quick-lock kuat, grip EVA foam nyaman di telapak.</p>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-success">Rp 165.000</span>
+                                <button class="btn btn-cart btn-sm px-3 py-2" onclick="addToCart('Trekking Pole TRECKLY Aero 7075', 165000)">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> + Keranjang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. KATEGORI: JAKET -->
+                <div class="col-sm-6 col-lg-4 product-item" data-category="jaket">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="img/jaket.jpeg" class="product-img" alt="Jaket Gunung TRECKLY StormShield">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-primary-subtle text-primary align-self-start mb-2">Jaket</span>
+                            <h5 class="card-title fw-bold">Jaket TRECKLY StormShield Polar</h5>
+                            <p class="card-text text-muted small">Outer windproof & water-repellent dengan lapisan dalam inner polar hangat untuk suhu dingin puncak gunung.</p>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-success">Rp 425.000</span>
+                                <button class="btn btn-cart btn-sm px-3 py-2" onclick="addToCart('Jaket TRECKLY StormShield Polar', 425000)">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> + Keranjang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. KATEGORI: ALAT MASAK -->
+                <div class="col-sm-6 col-lg-4 product-item" data-category="alat-masak">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="img/alat masak.jpg" class="product-img" alt="Nesting & Kompor Portable TRECKLY">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-danger-subtle text-danger align-self-start mb-2">Alat Masak</span>
+                            <h5 class="card-title fw-bold">Set Cooking Nesting + Kompor Mini</h5>
+                            <p class="card-text text-muted small">Paket lengkap panci, wajan teflon anti lengket, dan kompor portable windproof hemat gas untuk 2-3 orang.</p>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-success">Rp 235.000</span>
+                                <button class="btn btn-cart btn-sm px-3 py-2" onclick="addToCart('Set Cooking Nesting + Kompor Mini', 235000)">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> + Keranjang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER LENGKAP DENGAN SOSMED -->
+    <footer class="footer pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-light border-opacity-25">
+                <div class="col-md-5">
+                    <h5 class="fw-bold text-white mb-2">
+                        <i class="fa-solid fa-mountain-sun me-2 text-warning"></i>TRECKLY
+                    </h5>
+                    <p class="small mb-0">
+                        Perlengkapan outdoor, pendakian gunung, dan camping untuk menemani setiap langkah petualanganmu di alam bebas.
+                    </p>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold text-white mb-2">Navigasi Cepat</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-1"><a href="index.html" class="text-decoration-none text-light opacity-75">Beranda</a></li>
+                        <li class="mb-1"><a href="tentang.html" class="text-decoration-none text-light opacity-75">Tentang Kami</a></li>
+                        <li class="mb-1"><a href="katalog.html" class="text-decoration-none text-light opacity-75">Katalog Barang & Harga</a></li>
+                        <li class="mb-1"><a href="artikel.html" class="text-decoration-none text-light opacity-75">Artikel</a></li>
+                        <li><a href="kontak.html" class="text-decoration-none text-light opacity-75">Bantuan & Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold text-white mb-2">Ikuti Sosial Media TRECKLY</h6>
+                    <p class="small opacity-75 mb-3">Update stok gear terbaru, tips naik gunung, dan promo menarik.</p>
+                    <div class="d-flex gap-2">
+                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok TRECKLY" title="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram TRECKLY" title="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook TRECKLY" title="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center pt-3">
+                <small>&copy; 2026 TRECKLY Outdoor Equipment. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL KERANJANG & CHECKOUT WHATSAPP -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fa-solid fa-cart-shopping me-2"></i>Keranjang Belanja TRECKLY</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items-container"></div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Total Pembayaran:</h5>
+                        <h4 class="mb-0 fw-bold text-success" id="cart-total">Rp 0</h4>
+                    </div>
+                    <div class="mt-3">
+                        <label for="buyer-name" class="form-label small fw-bold">Nama Pemesan (Opsional untuk format WA):</label>
+                        <input type="text" id="buyer-name" class="form-control" placeholder="Masukkan nama lengkap Anda...">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-danger me-auto" onclick="clearCart()">Kosongkan</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-success fw-bold" onclick="checkoutWhatsApp()">
+                        <i class="fa-brands fa-whatsapp me-1"></i> Checkout via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plugin 1 JS: Bootstrap 5 Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Plugin 3 JS: SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- SCRIPT FILTER KATALOG + KERANJANG TERPUSAT (localStorage) -->
+    <script>
+        const WA_NUMBER = "6285602919369"; // Ganti dengan nomor WhatsApp TRECKLY
+
+        // Filter Produk berdasarkan Kategori & Tampilkan Sub-filter Khusus Tas
+        function filterProducts(category, clickedBtn) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            if (clickedBtn) clickedBtn.classList.add('active');
+
+            const tasSubfilter = document.getElementById('tas-subfilter');
+            const tasCategories = ['tas', 'carrier', 'daypack', 'hydropack'];
+
+            if (tasCategories.includes(category)) {
+                tasSubfilter.style.display = 'flex';
+            } else {
+                tasSubfilter.style.display = 'none';
+            }
+
+            const items = document.querySelectorAll('.product-item');
+            items.forEach(item => {
+                const itemCategories = item.getAttribute('data-category').split(' ');
+                if (category === 'all' || itemCategories.includes(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Tambah Barang ke Keranjang + Notifikasi SweetAlert2
+        function addToCart(name, price) {
+            let cart = getCart();
+            const existingIndex = cart.findIndex(item => item.name === name);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({ name: name, price: price, qty: 1 });
+            }
+
+            saveCart(cart);
+
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: `${name} ditambahkan ke keranjang!`,
+                showConfirmButton: false,
+                timer: 2000,
+                timerProgressBar: true
+            });
+        }
+
+        function getCart() {
+            return JSON.parse(localStorage.getItem('treckly_cart')) || [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('treckly_cart', JSON.stringify(cart));
+            updateCartBadge();
+        }
+
+        function updateCartBadge() {
+            const cart = getCart();
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').innerText = totalQty;
+        }
+
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-4 text-muted"><i class="fa-solid fa-box-open fa-3x mb-2"></i><p>Keranjang belanja masih kosong. Yuk pilih perlengkapan di Katalog!</p></div>`;
+                totalEl.innerText = "Rp 0";
+                return;
+            }
+
+            let html = `<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Produk</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th><th>Aksi</th></tr></thead><tbody>`;
+            let grandTotal = 0;
+
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.qty;
+                grandTotal += subtotal;
+                html += `
+                    <tr>
+                        <td class="fw-semibold">${item.name}</td>
+                        <td>${formatRupiah(item.price)}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-secondary" onclick="changeQty(${index}, -1)">-</button>
+                                <span class="btn btn-light disabled text-dark fw-bold">${item.qty}</span>
+                                <button class="btn btn-outline-secondary" onclick="changeQty(${index}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td class="fw-bold">${formatRupiah(subtotal)}</td>
+                        <td><button class="btn btn-sm btn-danger" onclick="removeItem(${index})"><i class="fa-solid fa-trash"></i></button></td>
+                    </tr>
+                `;
+            });
+
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
+            totalEl.innerText = formatRupiah(grandTotal);
+        }
+
+        function changeQty(index, delta) {
+            let cart = getCart();
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart(cart);
+            renderCart();
+        }
+
+        function removeItem(index) {
+            let cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+            renderCart();
+        }
+
+        function clearCart() {
+            localStorage.removeItem('treckly_cart');
+            updateCartBadge();
+            renderCart();
+        }
+
+        function checkoutWhatsApp() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                Swal.fire('Keranjang Kosong', 'Silakan pilih produk di halaman Katalog terlebih dahulu.', 'warning');
+                return;
+            }
+
+            const buyerName = document.getElementById('buyer-name').value.trim() || "Pelanggan TRECKLY";
+            let message = `Halo Admin *TRECKLY*, saya ingin memesan perlengkapan berikut:\n\n`;
+            message += `*Nama Pemesan:* ${buyerName}\n`;
+            message += `*Daftar Pesanan:*\n`;
+
+            let grandTotal = 0;
+            cart.forEach((item, i) => {
+                const subtotal = item.price * item.qty;
+                grandTotal += subtotal;
+                message += `${i + 1}. ${item.name} (${item.qty}x) - ${formatRupiah(subtotal)}\n`;
+            });
+
+            message += `\n*Total Harga: ${formatRupiah(grandTotal)}*\n\nMohon info ketersediaan stok dan ongkos kirimnya. Terima kasih!`;
+
+            const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        document.addEventListener('DOMContentLoaded', updateCartBadge);
+    </script>
+</body>
+</html>
