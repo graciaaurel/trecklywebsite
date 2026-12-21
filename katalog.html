@@ -9,6 +9,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Plugin 2: Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     
@@ -16,10 +19,15 @@
 <body class="page-katalog">
 
     <!-- NAVBAR (Seragam di Semua Halaman) -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <i class="fa-solid fa-mountain-sun me-2 text-warning"></i>TRECKLY
+                <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                    <circle cx="24" cy="24" r="22" fill="#e8efe8" stroke="#d5e0d7" stroke-width="1"></circle>
+                    <circle cx="13" cy="13" r="3.5" fill="#d89b45"></circle>
+                    <path d="M8 35 17 24l5 6 12-17 6 22" fill="none" stroke="#183a2d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                TRECKLY
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -37,6 +45,9 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="artikel.html">Artikel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pengiriman.html" title="Ulasan Produk">Ulasan</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="kontak.html">Bantuan & Kontak</a>
@@ -253,14 +264,108 @@
         </div>
     </section>
 
-    <!-- FOOTER LENGKAP DENGAN SOSMED -->
+    <!-- ULASAN CONTOH: GANTI DENGAN ULASAN PELANGGAN ASLI SEBELUM DIPUBLIKASIKAN -->
+    <section class="pb-5" id="ulasan" aria-labelledby="catalog-reviews-title">
+        <div class="container">
+            <div class="catalog-review-section">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                    <div>
+                        <span class="section-kicker">CERITA DI TREK</span>
+                        <h2 class="h2 fw-bold mb-2" id="catalog-reviews-title">Ulasan & Rating Produk</h2>
+                        <p class="text-muted mb-0">Lihat contoh dan ulasan yang diunggah melalui halaman Ulasan.</p>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="review-demo-note"><i class="fa-solid fa-circle-info me-1" aria-hidden="true"></i>Contoh ulasan · data demo</span>
+                        <a class="btn btn-forest btn-sm" href="pengiriman.html#tulis-ulasan">Tulis ulasan setelah menerima pesanan</a>
+                    </div>
+                </div>
+                <p class="review-disclaimer small mb-4">
+                    Ulasan berikut hanya contoh tampilan, bukan testimoni pelanggan asli. Ganti dengan ulasan nyata sebelum situs dipublikasikan.
+                </p>
+                <div class="row g-3">
+                    <article class="col-md-6 col-xl-4">
+                        <div class="review-card h-100">
+                            <div class="review-product">
+                                <div>
+                                    <h3 class="h6 fw-bold mb-1">Tenda TRECKLY Summit 2P</h3>
+                                    <div class="review-rating" role="img" aria-label="Contoh rating 5 dari 5">
+                                        <span aria-hidden="true">★★★★★</span>
+                                        <strong>5.0</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <blockquote class="review-quote mb-3">“Ruangnya pas untuk berdua dan perlengkapan, pemasangannya juga terasa praktis.”</blockquote>
+                            <div class="review-author">
+                                <span class="review-avatar review-avatar-left" aria-hidden="true"></span>
+                                <span><strong>Raka Pratama</strong><small>Profil contoh</small></span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-xl-4">
+                        <div class="review-card h-100">
+                            <div class="review-product">
+                                <div>
+                                    <h3 class="h6 fw-bold mb-1">Carrier TRECKLY Everest 60L</h3>
+                                    <div class="review-rating" role="img" aria-label="Contoh rating 5 dari 5">
+                                        <span aria-hidden="true">★★★★★</span>
+                                        <strong>5.0</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <blockquote class="review-quote mb-3">“Kapasitasnya lega untuk perjalanan beberapa hari dan raincover-nya jadi nilai plus.”</blockquote>
+                            <div class="review-author">
+                                <span class="review-avatar review-avatar-center" aria-hidden="true"></span>
+                                <span><strong>Bima Santoso</strong><small>Profil contoh</small></span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-xl-4">
+                        <div class="review-card h-100">
+                            <div class="review-product">
+                                <div>
+                                    <h3 class="h6 fw-bold mb-1">Sepatu Hiking TRECKLY Terra Mid</h3>
+                                    <div class="review-rating" role="img" aria-label="Contoh rating 4 dari 5">
+                                        <span aria-hidden="true">★★★★☆</span>
+                                        <strong>4.0</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <blockquote class="review-quote mb-3">“Model mid-cut terasa mantap untuk jalur berbatu. Sebaiknya cek ukuran dengan teliti sebelum memilih.”</blockquote>
+                            <div class="review-author">
+                                <span class="review-avatar review-avatar-right" aria-hidden="true"></span>
+                                <span><strong>Nadia Putri</strong><small>Profil contoh</small></span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-2 mt-5 mb-3">
+                    <div>
+                        <h3 class="h4 fw-bold mb-1">Ulasan yang Diunggah</h3>
+                        <p class="small text-muted mb-0">Ulasan baru tersimpan dan terlihat di browser/perangkat ini saja.</p>
+                    </div>
+                    <a class="btn btn-forest btn-sm" href="pengiriman.html#tulis-ulasan">Tulis / kelola ulasan</a>
+                </div>
+                <div class="row g-3" id="customerReviewCards" role="region" aria-label="Ulasan pelanggan yang diunggah" aria-live="polite">
+                    <p class="col-12 text-muted small mb-0">Memuat ulasan lokal...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
     <footer class="footer pt-5 pb-4 mt-5">
         <div class="container">
             <div class="row g-4 pb-4 border-bottom border-light border-opacity-25">
                 <div class="col-md-5">
-                    <h5 class="fw-bold text-white mb-2">
-                        <i class="fa-solid fa-mountain-sun me-2 text-warning"></i>TRECKLY
+                    <h5 class="brand-lockup fw-bold text-white mb-2">
+                        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                            <circle cx="24" cy="24" r="22" fill="#e8efe8" stroke="#d5e0d7" stroke-width="1"></circle>
+                            <circle cx="13" cy="13" r="3.5" fill="#d89b45"></circle>
+                            <path d="M8 35 17 24l5 6 12-17 6 22" fill="none" stroke="#183a2d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        TRECKLY
                     </h5>
+                    <p class="small fw-bold text-warning mb-2">"Your Adventure Starts Here!"</p>
                     <p class="small mb-0">
                         Perlengkapan outdoor, pendakian gunung, dan camping untuk menemani setiap langkah petualanganmu di alam bebas.
                     </p>
@@ -276,18 +381,22 @@
                     </ul>
                 </div>
                 <div class="col-md-4">
-                    <h6 class="fw-bold text-white mb-2">Ikuti Sosial Media TRECKLY</h6>
-                    <p class="small opacity-75 mb-3">Update stok gear terbaru, tips naik gunung, dan promo menarik.</p>
-                    <div class="d-flex gap-2">
-                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok TRECKLY" title="TikTok">
-                            <i class="fa-brands fa-tiktok"></i>
+                    <h6 class="fw-bold text-white mb-3">Sosial Media & WhatsApp</h6>
+                    <div class="footer-socials mb-3">
+                        <div class="footer-social-item">
+                            <span class="social-btn" aria-hidden="true"><i class="fa-brands fa-tiktok"></i></span>
+                            <span>@trecklyoutdoor</span>
+                        </div>
+                        <div class="footer-social-item">
+                            <span class="social-btn" aria-hidden="true"><i class="fa-brands fa-instagram"></i></span>
+                            <span>@trecklyoutdoor</span>
+                        </div>
+                    </div>
+                    <div class="footer-whatsapp">
+                        <a href="https://wa.me/6285602919369" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp TRECKLY" title="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
                         </a>
-                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram TRECKLY" title="Instagram">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook TRECKLY" title="Facebook">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
+                        <span>+62 856-0291-9369</span>
                     </div>
                 </div>
             </div>
@@ -494,5 +603,6 @@
 
         document.addEventListener('DOMContentLoaded', updateCartBadge);
     </script>
+    <script src="reviews.js"></script>
 </body>
 </html>

@@ -9,6 +9,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Plugin 2: Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     
@@ -16,10 +19,15 @@
 <body class="page-kontak">
 
     <!-- NAVBAR (Seragam di Semua Halaman) -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <i class="fa-solid fa-mountain-sun me-2 text-warning"></i>TRECKLY
+                <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                    <circle cx="24" cy="24" r="22" fill="#e8efe8" stroke="#d5e0d7" stroke-width="1"></circle>
+                    <circle cx="13" cy="13" r="3.5" fill="#d89b45"></circle>
+                    <path d="M8 35 17 24l5 6 12-17 6 22" fill="none" stroke="#183a2d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                TRECKLY
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -37,6 +45,9 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="artikel.html">Artikel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pengiriman.html" title="Ulasan Produk">Ulasan</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link active" href="kontak.html">Bantuan & Kontak</a>
@@ -65,36 +76,178 @@
         </div>
     </header>
 
-    <!-- FORM KONTAK, INFO KONTAK & FAQ -->
+    <!-- FORM KOMPLAIN, INFO KONTAK & FAQ -->
     <section class="py-5">
         <div class="container">
             <div class="row g-4">
 
-                <!-- KOLOM KIRI: FORM PESAN -->
+                <!-- KOLOM KIRI: FORM KOMPLAIN & LAYANAN -->
                 <div class="col-lg-7">
-                    <div class="card info-card p-4 shadow-sm">
-                        <h4 class="fw-bold mb-1">Kirim Pesan atau Pertanyaan</h4>
-                        <p class="text-muted small mb-4">Pesan yang kamu kirim akan diarahkan ke WhatsApp admin TRECKLY agar lebih cepat ditindaklanjuti.</p>
+                    <div class="card info-card complaint-form-card p-4 p-md-4 shadow-sm">
+                        <div class="complaint-form-heading mb-4">
+                            <span class="section-kicker">CUSTOMER CARE TRECKLY</span>
+                            <h2 class="h4 fw-bold mb-2" id="serviceFormTitle">Formulir Komplain Pesanan</h2>
+                            <p class="text-muted small mb-3" id="serviceFormDescription">Sampaikan kendala pesanan atau produk. Tim TRECKLY akan membantu menindaklanjutinya.</p>
+                            <span class="complaint-response-note"><i class="fa-brands fa-whatsapp me-1"></i> Dikirim langsung ke WhatsApp admin</span>
+                        </div>
                         <form onsubmit="sendContactWhatsApp(event)">
-                            <div class="mb-3">
-                                <label for="contact-name" class="form-label fw-semibold">Nama Lengkap</label>
-                                <input type="text" id="contact-name" class="form-control" placeholder="Contoh: Raka Pratama" required>
+                            <div class="service-topic-tabs mb-4" role="tablist" aria-label="Pilih jenis layanan">
+                                <button type="button" class="service-topic-btn active" id="service-tab-complaint" role="tab" aria-controls="service-panel-complaint" aria-selected="true" tabindex="0" data-service-topic="Komplain Pesanan">
+                                    <i class="fa-solid fa-triangle-exclamation me-1"></i> Komplain Pesanan
+                                </button>
+                                <button type="button" class="service-topic-btn" id="service-tab-consultation" role="tab" aria-controls="service-panel-consultation" aria-selected="false" tabindex="-1" data-service-topic="Konsultasi Gear">
+                                    <i class="fa-solid fa-compass me-1"></i> Konsultasi Gear
+                                </button>
+                                <button type="button" class="service-topic-btn" id="service-tab-suggestion" role="tab" aria-controls="service-panel-suggestion" aria-selected="false" tabindex="-1" data-service-topic="Saran Layanan">
+                                    <i class="fa-regular fa-comment-dots me-1"></i> Saran Layanan
+                                </button>
                             </div>
-                            <div class="mb-3">
-                                <label for="contact-topic" class="form-label fw-semibold">Topik Bantuan</label>
-                                <select id="contact-topic" class="form-select">
-                                    <option value="Konsultasi Ukuran & Gear">Konsultasi Ukuran & Gear</option>
-                                    <option value="Cek Stok & Harga">Cek Stok & Harga</option>
-                                    <option value="Bantuan Pesanan / Keranjang">Bantuan Pesanan / Keranjang</option>
-                                    <option value="Lainnya">Lainnya</option>
+                            <input type="hidden" id="contact-topic" value="Komplain Pesanan">
+
+                            <section class="service-topic-panel active mb-4" id="service-panel-complaint" role="tabpanel" aria-labelledby="service-tab-complaint" data-service-panel="Komplain Pesanan">
+                                <span class="service-panel-kicker">LAYANAN 01</span>
+                                <h3 class="h5 fw-bold mt-2 mb-2">Komplain Pesanan</h3>
+                                <p class="small text-muted mb-3">Laporkan kendala produk, pesanan, pengiriman, pelayanan, atau garansi agar tim kami dapat membantu.</p>
+                                <label for="complaint-category" class="form-label fw-semibold">Jenis kendala</label>
+                                <select id="complaint-category" class="form-select">
+                                    <option value="Pesanan & pengiriman">Pesanan & pengiriman</option>
+                                    <option value="Produk & kualitas">Produk & kualitas</option>
+                                    <option value="Pelayanan pelanggan">Pelayanan pelanggan</option>
+                                    <option value="Garansi & retur">Garansi & retur</option>
                                 </select>
+                            </section>
+
+                            <section class="service-topic-panel mb-4" id="service-panel-consultation" role="tabpanel" aria-labelledby="service-tab-consultation" data-service-panel="Konsultasi Gear" hidden>
+                                <span class="service-panel-kicker">LAYANAN 02</span>
+                                <h3 class="h5 fw-bold mt-2 mb-2">Konsultasi Gear</h3>
+                                <p class="small text-muted mb-3">Ceritakan rencana aktivitas dan perlengkapan yang dicari agar rekomendasi kami lebih sesuai.</p>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="gear-activity" class="form-label fw-semibold">Aktivitas</label>
+                                        <select id="gear-activity" class="form-select">
+                                            <option value="">Pilih aktivitas (opsional)</option>
+                                            <option>Pendakian</option>
+                                            <option>Camping</option>
+                                            <option>Trekking</option>
+                                            <option>Aktivitas outdoor lainnya</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="gear-type" class="form-label fw-semibold">Gear yang dicari</label>
+                                        <select id="gear-type" class="form-select">
+                                            <option value="">Pilih jenis gear (opsional)</option>
+                                            <option>Tenda</option>
+                                            <option>Tas / carrier</option>
+                                            <option>Sepatu</option>
+                                            <option>Jaket</option>
+                                            <option>Peralatan lainnya</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <label for="gear-budget" class="form-label fw-semibold">Perkiraan budget <span class="text-muted fw-normal">(opsional)</span></label>
+                                <input type="number" id="gear-budget" class="form-control" min="0" step="10000" placeholder="Contoh: 500000">
+                            </section>
+
+                            <section class="service-topic-panel mb-4" id="service-panel-suggestion" role="tabpanel" aria-labelledby="service-tab-suggestion" data-service-panel="Saran Layanan" hidden>
+                                <span class="service-panel-kicker">LAYANAN 03</span>
+                                <h3 class="h5 fw-bold mt-2 mb-2">Saran Layanan</h3>
+                                <p class="small text-muted mb-3">Masukanmu membantu TRECKLY meningkatkan produk, pelayanan, dan pengalaman berbelanja.</p>
+                                <label for="suggestion-category" class="form-label fw-semibold">Topik saran</label>
+                                <select id="suggestion-category" class="form-select">
+                                    <option value="Kualitas produk">Kualitas produk</option>
+                                    <option value="Pelayanan pelanggan">Pelayanan pelanggan</option>
+                                    <option value="Pengalaman website">Pengalaman website</option>
+                                    <option value="Saran lainnya">Saran lainnya</option>
+                                </select>
+                            </section>
+
+                            <section class="complaint-step mb-4" id="serviceProductPicker" aria-labelledby="product-step-title">
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                                    <h3 id="product-step-title" class="h6 fw-bold mb-0">Pilih produk terkait <span class="text-muted fw-normal">(opsional, bisa pilih lebih dari satu)</span></h3>
+                                    <button type="button" class="complaint-clear-btn" id="clearComplaintProducts" disabled>
+                                        Hapus Pilihan (<span id="selectedComplaintProductCount">0</span>)
+                                    </button>
+                                </div>
+                                <div class="complaint-product-filters mb-3" role="group" aria-label="Filter kategori produk">
+                                    <button type="button" class="complaint-filter-btn active" data-product-filter="all" aria-pressed="true">Semua Gear</button>
+                                    <button type="button" class="complaint-filter-btn" data-product-filter="tenda" aria-pressed="false">Tenda</button>
+                                    <button type="button" class="complaint-filter-btn" data-product-filter="tas" aria-pressed="false">Tas</button>
+                                    <button type="button" class="complaint-filter-btn" data-product-filter="sepatu" aria-pressed="false">Sepatu</button>
+                                    <button type="button" class="complaint-filter-btn" data-product-filter="jaket" aria-pressed="false">Jaket</button>
+                                    <button type="button" class="complaint-filter-btn" data-product-filter="lainnya" aria-pressed="false">Lainnya</button>
+                                </div>
+                                <div class="complaint-product-grid" id="complaintProductGrid">
+                                    <label class="complaint-product-card" data-product-category="tenda">
+                                        <img src="img/tenda 2p.jpg" alt="">
+                                        <span class="complaint-product-info"><strong>Tenda Summit 2P</strong><small>Rp 685.000</small></span>
+                                        <input type="checkbox" name="complaint-products" value="Tenda TRECKLY Summit 2P" aria-label="Pilih Tenda TRECKLY Summit 2P">
+                                    </label>
+                                    <label class="complaint-product-card" data-product-category="tenda">
+                                        <img src="img/tenda 4p.jpg" alt="">
+                                        <span class="complaint-product-info"><strong>Tenda Basecamp 4P</strong><small>Rp 950.000</small></span>
+                                        <input type="checkbox" name="complaint-products" value="Tenda TRECKLY Basecamp 4P" aria-label="Pilih Tenda TRECKLY Basecamp 4P">
+                                    </label>
+                                    <label class="complaint-product-card" data-product-category="tas">
+                                        <img src="img/carrier.jpg" alt="">
+                                        <span class="complaint-product-info"><strong>Carrier Everest 60L</strong><small>Rp 790.000</small></span>
+                                        <input type="checkbox" name="complaint-products" value="Carrier TRECKLY Everest 60L" aria-label="Pilih Carrier TRECKLY Everest 60L">
+                                    </label>
+                                    <label class="complaint-product-card" data-product-category="tas">
+                                        <img src="img/daypack.jpeg" alt="">
+                                        <span class="complaint-product-info"><strong>Daypack Ridge 25L</strong><small>Rp 320.000</small></span>
+                                        <input type="checkbox" name="complaint-products" value="Daypack TRECKLY Ridge 25L" aria-label="Pilih Daypack TRECKLY Ridge 25L">
+                                    </label>
+                                    <label class="complaint-product-card" data-product-category="tas">
+                                        <img src="img/hydropack.jpeg" alt="">
+                                        <span class="complaint-product-info"><strong>Hydropack Trail Vest</strong><small>Rp 275.000</small></span>
+                                        <input type="checkbox" name="complaint-products" value="Hydropack TRECKLY Trail Vest 10L" aria-label="Pilih Hydropack TRECKLY Trail Vest 10L">
+                                    </label>
+                                    <label class="complaint-product-card" data-product-category="sepatu">
+                                        <img src="img/sepatu.jpeg" alt="">
+                                        <span class="complaint-product-info"><strong>Sepatu Terra Mid</strong><small>Rp 560.000</small></span>
+                                        <input type="checkbox" name="complaint-products" value="Sepatu Hiking TRECKLY Terra Mid" aria-label="Pilih Sepatu Hiking TRECKLY Terra Mid">
+                                    </label>
+                                    <label class="complaint-product-card" data-product-category="lainnya">
+                                        <img src="img/trekking pole.jpeg" alt="">
+                                        <span class="complaint-product-info"><strong>Trekking Pole Aero 7075</strong><small>Rp 165.000</small></span>
+                                        <input type="checkbox" name="complaint-products" value="Trekking Pole TRECKLY Aero 7075" aria-label="Pilih Trekking Pole TRECKLY Aero 7075">
+                                    </label>
+                                    <label class="complaint-product-card" data-product-category="jaket">
+                                        <img src="img/jaket.jpeg" alt="">
+                                        <span class="complaint-product-info"><strong>Jaket StormShield</strong><small>Rp 425.000</small></span>
+                                        <input type="checkbox" name="complaint-products" value="Jaket TRECKLY StormShield Polar" aria-label="Pilih Jaket TRECKLY StormShield Polar">
+                                    </label>
+                                    <label class="complaint-product-card" data-product-category="lainnya">
+                                        <img src="img/alat masak.jpg" alt="">
+                                        <span class="complaint-product-info"><strong>Set Cooking Nesting</strong><small>Rp 235.000</small></span>
+                                        <input type="checkbox" name="complaint-products" value="Set Cooking Nesting + Kompor Mini" aria-label="Pilih Set Cooking Nesting + Kompor Mini">
+                                    </label>
+                                </div>
+                                <div class="selected-complaint-products mt-3" id="selectedComplaintProducts" aria-live="polite">
+                                    <span class="text-muted small">Belum ada produk dipilih.</span>
+                                </div>
+                            </section>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="contact-name" class="form-label fw-semibold">Nama Lengkap</label>
+                                    <input type="text" id="contact-name" class="form-control" placeholder="Nama lengkap" autocomplete="name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="contact-phone" class="form-label fw-semibold">Nomor WhatsApp</label>
+                                    <input type="tel" id="contact-phone" class="form-control" placeholder="Contoh: 081234567890" autocomplete="tel" required>
+                                </div>
                             </div>
                             <div class="mb-3">
-                                <label for="contact-message" class="form-label fw-semibold">Pesan Kamu</label>
-                                <textarea id="contact-message" rows="4" class="form-control" placeholder="Tuliskan pertanyaan atau kebutuhan perlengkapanmu..." required></textarea>
+                                <label for="contact-email" class="form-label fw-semibold">Email <span class="text-muted fw-normal">(opsional)</span></label>
+                                <input type="email" id="contact-email" class="form-control" placeholder="nama@email.com" autocomplete="email">
+                            </div>
+                            <div class="mb-3">
+                                <label for="contact-message" class="form-label fw-semibold" id="contactMessageLabel">Ceritakan detail kendala</label>
+                                <textarea id="contact-message" rows="4" class="form-control" placeholder="Jelaskan kendala pesanan atau produk yang kamu alami..." required></textarea>
                             </div>
                             <button type="submit" class="btn btn-accent px-4 py-2">
-                                <i class="fa-brands fa-whatsapp me-2"></i>Kirim via WhatsApp
+                                <i class="fa-brands fa-whatsapp me-2"></i><span id="complaintSubmitLabel">Kirim Pengaduan via WhatsApp</span>
                             </button>
                         </form>
                     </div>
@@ -104,25 +257,30 @@
                 <div class="col-lg-5">
                     <div class="card info-card p-4 shadow-sm mb-4">
                         <h5 class="fw-bold mb-3">Saluran Resmi TRECKLY</h5>
-                        <div class="d-flex align-items-start mb-3">
-                            <i class="fa-brands fa-whatsapp fa-lg text-success mt-1 me-3"></i>
+                        <div class="contact-detail d-flex align-items-start mb-3">
+                            <span class="contact-detail-icon"><i class="fa-brands fa-whatsapp"></i></span>
                             <div>
                                 <div class="fw-semibold">WhatsApp Admin</div>
-                                <small class="text-muted">Digunakan saat checkout keranjang & konsultasi cepat</small>
+                                <a href="https://wa.me/6285602919369" target="_blank" rel="noopener" class="contact-detail-link">+62 856-0291-9369</a>
+                                <small class="d-block text-muted">Checkout pesanan, konsultasi gear, dan cek stok.</small>
                             </div>
                         </div>
-                        <div class="d-flex align-items-start mb-3">
-                            <i class="fa-solid fa-envelope fa-lg text-success mt-1 me-3"></i>
+                        <div class="contact-detail d-flex align-items-start mb-3">
+                            <span class="contact-detail-icon"><i class="fa-solid fa-location-dot"></i></span>
                             <div>
-                                <div class="fw-semibold">Email</div>
-                                <small class="text-muted">halo@treckly-outdoor.example</small>
+                                <div class="fw-semibold">Lokasi Toko</div>
+                                <address class="text-muted small mb-2">Jl. Slamet Riyadi No.145, Bengawan, Kec. Serengan, Kota Surakarta, Jawa Tengah 123456</address>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Slamet%20Riyadi%20No.145%2C%20Bengawan%2C%20Kec.%20Serengan%2C%20Kota%20Surakarta%2C%20Jawa%20Tengah%20123456" target="_blank" rel="noopener" class="contact-detail-link">
+                                    Lihat petunjuk arah <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                </a>
                             </div>
                         </div>
-                        <div class="d-flex align-items-start">
-                            <i class="fa-solid fa-clock fa-lg text-success mt-1 me-3"></i>
+                        <div class="contact-detail d-flex align-items-start">
+                            <span class="contact-detail-icon"><i class="fa-solid fa-clock"></i></span>
                             <div>
                                 <div class="fw-semibold">Jam Operasional</div>
-                                <small class="text-muted">Senin – Minggu, 09.00 – 21.00 WIB</small>
+                                <small class="d-block text-muted">Senin–Jumat: 09.00–22.00 WIB</small>
+                                <small class="d-block text-muted">Sabtu–Minggu: 09.00–19.00 WIB</small>
                             </div>
                         </div>
                     </div>
@@ -177,19 +335,37 @@
                             </div>
                         </div>
                     </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                Bagaimana cara menyampaikan komplain atau meminta bantuan pelanggan?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Isi formulir Komplain & Layanan Pelanggan, pilih topik dan produk terkait jika ada, lalu jelaskan kendalanya dengan detail sebelum mengirim melalui WhatsApp.
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER LENGKAP DENGAN SOSMED -->
+    <!-- FOOTER -->
     <footer class="footer pt-5 pb-4 mt-5">
         <div class="container">
             <div class="row g-4 pb-4 border-bottom border-light border-opacity-25">
                 <div class="col-md-5">
-                    <h5 class="fw-bold text-white mb-2">
-                        <i class="fa-solid fa-mountain-sun me-2 text-warning"></i>TRECKLY
+                    <h5 class="brand-lockup fw-bold text-white mb-2">
+                        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                            <circle cx="24" cy="24" r="22" fill="#e8efe8" stroke="#d5e0d7" stroke-width="1"></circle>
+                            <circle cx="13" cy="13" r="3.5" fill="#d89b45"></circle>
+                            <path d="M8 35 17 24l5 6 12-17 6 22" fill="none" stroke="#183a2d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        TRECKLY
                     </h5>
+                    <p class="small fw-bold text-warning mb-2">"Your Adventure Starts Here!"</p>
                     <p class="small mb-0">
                         Perlengkapan outdoor, pendakian gunung, dan camping untuk menemani setiap langkah petualanganmu di alam bebas.
                     </p>
@@ -205,18 +381,22 @@
                     </ul>
                 </div>
                 <div class="col-md-4">
-                    <h6 class="fw-bold text-white mb-2">Ikuti Sosial Media TRECKLY</h6>
-                    <p class="small opacity-75 mb-3">Update stok gear terbaru, tips naik gunung, dan promo menarik.</p>
-                    <div class="d-flex gap-2">
-                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok TRECKLY" title="TikTok">
-                            <i class="fa-brands fa-tiktok"></i>
+                    <h6 class="fw-bold text-white mb-3">Sosial Media & WhatsApp</h6>
+                    <div class="footer-socials mb-3">
+                        <div class="footer-social-item">
+                            <span class="social-btn" aria-hidden="true"><i class="fa-brands fa-tiktok"></i></span>
+                            <span>@trecklyoutdoor</span>
+                        </div>
+                        <div class="footer-social-item">
+                            <span class="social-btn" aria-hidden="true"><i class="fa-brands fa-instagram"></i></span>
+                            <span>@trecklyoutdoor</span>
+                        </div>
+                    </div>
+                    <div class="footer-whatsapp">
+                        <a href="https://wa.me/6285602919369" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp TRECKLY" title="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
                         </a>
-                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram TRECKLY" title="Instagram">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook TRECKLY" title="Facebook">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
+                        <span>+62 856-0291-9369</span>
                     </div>
                 </div>
             </div>
@@ -269,18 +449,184 @@
         function sendContactWhatsApp(event) {
             event.preventDefault();
             const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
             const topic = document.getElementById('contact-topic').value;
+            const topicDetails = {
+                'Komplain Pesanan': {
+                    categoryLabel: 'Jenis kendala',
+                    category: document.getElementById('complaint-category').value,
+                    detailLabel: 'Detail komplain'
+                },
+                'Konsultasi Gear': {
+                    categoryLabel: 'Gear yang dicari',
+                    category: document.getElementById('gear-type').value,
+                    detailLabel: 'Kebutuhan dan rencana aktivitas'
+                },
+                'Saran Layanan': {
+                    categoryLabel: 'Topik saran',
+                    category: document.getElementById('suggestion-category').value,
+                    detailLabel: 'Detail saran'
+                }
+            }[topic];
+            const products = topic === 'Saran Layanan' ? [] :
+                Array.from(document.querySelectorAll('input[name="complaint-products"]:checked'))
+                    .map((input) => input.value);
             const message = document.getElementById('contact-message').value.trim();
 
-            if (!name || !message) {
-                Swal.fire('Data Belum Lengkap', 'Mohon isi nama lengkap dan pesan terlebih dahulu.', 'warning');
+            if (!name || !phone || !message) {
+                Swal.fire('Data Belum Lengkap', 'Mohon isi nama lengkap, nomor WhatsApp, dan detail pengaduan atau kebutuhan.', 'warning');
                 return;
             }
 
-            const text = `Halo Admin *TRECKLY*, saya ingin bertanya:\n\n*Nama:* ${name}\n*Topik:* ${topic}\n*Pesan:* ${message}`;
+            const details = [
+                `*Nama:* ${name}`,
+                `*Nomor WhatsApp pelanggan:* ${phone}`,
+                email && `*Email:* ${email}`,
+                `*Topik layanan:* ${topic}`,
+                topicDetails.category && `*${topicDetails.categoryLabel}:* ${topicDetails.category}`,
+                topic === 'Konsultasi Gear' && document.getElementById('gear-activity').value &&
+                    `*Aktivitas:* ${document.getElementById('gear-activity').value}`,
+                topic === 'Konsultasi Gear' && document.getElementById('gear-budget').value &&
+                    `*Perkiraan budget:* ${formatRupiah(Number(document.getElementById('gear-budget').value))}`,
+                products.length && `*Produk terkait:* ${products.join(', ')}`,
+                `*${topicDetails.detailLabel}:*\n${message}`
+            ].filter(Boolean).join('\n');
+            const text = `Halo Admin *TRECKLY*, saya ingin menghubungi layanan pelanggan:\n\n${details}`;
             const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
             window.open(waUrl, '_blank');
         }
+
+        const serviceTopicButtons = Array.from(document.querySelectorAll('.service-topic-btn'));
+        const serviceTopicPanels = Array.from(document.querySelectorAll('[data-service-panel]'));
+        const serviceTopicContent = {
+            'Komplain Pesanan': {
+                title: 'Formulir Komplain Pesanan',
+                description: 'Sampaikan kendala pesanan atau produk. Tim TRECKLY akan membantu menindaklanjutinya.',
+                messageLabel: 'Ceritakan detail kendala',
+                messagePlaceholder: 'Jelaskan kendala pesanan atau produk yang kamu alami...',
+                submitLabel: 'Kirim Pengaduan via WhatsApp'
+            },
+            'Konsultasi Gear': {
+                title: 'Formulir Konsultasi Gear',
+                description: 'Ceritakan aktivitas dan perlengkapan yang dibutuhkan untuk memperoleh rekomendasi gear.',
+                messageLabel: 'Ceritakan kebutuhanmu',
+                messagePlaceholder: 'Jelaskan rencana aktivitas, kebutuhan, atau pertanyaan tentang gear...',
+                submitLabel: 'Kirim Konsultasi via WhatsApp'
+            },
+            'Saran Layanan': {
+                title: 'Formulir Saran Layanan',
+                description: 'Bagikan masukan untuk membantu kami meningkatkan produk dan layanan TRECKLY.',
+                messageLabel: 'Tuliskan saran atau masukanmu',
+                messagePlaceholder: 'Ceritakan saran atau masukan yang ingin disampaikan...',
+                submitLabel: 'Kirim Saran via WhatsApp'
+            }
+        };
+
+        function activateServiceTopic(button) {
+            const topic = button.dataset.serviceTopic;
+            serviceTopicButtons.forEach((topicButton) => {
+                const isActive = topicButton === button;
+                topicButton.classList.toggle('active', isActive);
+                topicButton.setAttribute('aria-selected', String(isActive));
+                topicButton.tabIndex = isActive ? 0 : -1;
+            });
+            serviceTopicPanels.forEach((panel) => {
+                panel.hidden = panel.dataset.servicePanel !== topic;
+            });
+            document.getElementById('serviceProductPicker').hidden = topic === 'Saran Layanan';
+            document.getElementById('contact-topic').value = topic;
+
+            const content = serviceTopicContent[topic];
+            document.getElementById('serviceFormTitle').textContent = content.title;
+            document.getElementById('serviceFormDescription').textContent = content.description;
+            document.getElementById('contactMessageLabel').textContent = content.messageLabel;
+            document.getElementById('contact-message').placeholder = content.messagePlaceholder;
+            document.getElementById('complaintSubmitLabel').textContent = content.submitLabel;
+        }
+
+        serviceTopicButtons.forEach((button, index) => {
+            button.addEventListener('click', () => activateServiceTopic(button));
+            button.addEventListener('keydown', (event) => {
+                const keyActions = {
+                    ArrowRight: (index + 1) % serviceTopicButtons.length,
+                    ArrowDown: (index + 1) % serviceTopicButtons.length,
+                    ArrowLeft: (index - 1 + serviceTopicButtons.length) % serviceTopicButtons.length,
+                    ArrowUp: (index - 1 + serviceTopicButtons.length) % serviceTopicButtons.length,
+                    Home: 0,
+                    End: serviceTopicButtons.length - 1
+                };
+                if (Object.prototype.hasOwnProperty.call(keyActions, event.key)) {
+                    event.preventDefault();
+                    const nextButton = serviceTopicButtons[keyActions[event.key]];
+                    nextButton.focus();
+                    activateServiceTopic(nextButton);
+                }
+            });
+        });
+
+        document.querySelectorAll('.complaint-filter-btn').forEach((button) => {
+            button.addEventListener('click', () => {
+                const category = button.dataset.productFilter;
+                document.querySelectorAll('.complaint-filter-btn').forEach((filterButton) => {
+                    filterButton.classList.remove('active');
+                    filterButton.setAttribute('aria-pressed', 'false');
+                });
+                button.classList.add('active');
+                button.setAttribute('aria-pressed', 'true');
+                document.querySelectorAll('.complaint-product-card').forEach((card) => {
+                    card.hidden = category !== 'all' && card.dataset.productCategory !== category;
+                });
+            });
+        });
+
+        function renderSelectedComplaintProducts() {
+            const selectedProducts = Array.from(document.querySelectorAll('input[name="complaint-products"]:checked'));
+            const selectedContainer = document.getElementById('selectedComplaintProducts');
+            const selectedCount = document.getElementById('selectedComplaintProductCount');
+            const clearButton = document.getElementById('clearComplaintProducts');
+
+            selectedCount.textContent = selectedProducts.length;
+            clearButton.disabled = selectedProducts.length === 0;
+            selectedContainer.replaceChildren();
+
+            if (selectedProducts.length === 0) {
+                const emptyMessage = document.createElement('span');
+                emptyMessage.className = 'text-muted small';
+                emptyMessage.textContent = 'Belum ada produk dipilih.';
+                selectedContainer.appendChild(emptyMessage);
+                return;
+            }
+
+            selectedProducts.forEach((product) => {
+                const chip = document.createElement('span');
+                chip.className = 'selected-product-chip';
+                chip.append(document.createTextNode(product.value));
+
+                const removeButton = document.createElement('button');
+                removeButton.type = 'button';
+                removeButton.setAttribute('aria-label', `Hapus ${product.value}`);
+                removeButton.textContent = '×';
+                removeButton.addEventListener('click', () => {
+                    product.checked = false;
+                    renderSelectedComplaintProducts();
+                });
+
+                chip.appendChild(removeButton);
+                selectedContainer.appendChild(chip);
+            });
+        }
+
+        document.querySelectorAll('input[name="complaint-products"]').forEach((product) => {
+            product.addEventListener('change', renderSelectedComplaintProducts);
+        });
+
+        document.getElementById('clearComplaintProducts').addEventListener('click', () => {
+            document.querySelectorAll('input[name="complaint-products"]:checked').forEach((product) => {
+                product.checked = false;
+            });
+            renderSelectedComplaintProducts();
+        });
 
         function getCart() {
             return JSON.parse(localStorage.getItem('treckly_cart')) || [];

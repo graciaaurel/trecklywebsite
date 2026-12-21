@@ -9,6 +9,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Plugin 2: Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     
@@ -16,10 +19,15 @@
 <body class="page-tentang">
 
     <!-- NAVBAR (Seragam di Semua Halaman) -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <i class="fa-solid fa-mountain-sun me-2 text-warning"></i>TRECKLY
+                <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                    <circle cx="24" cy="24" r="22" fill="#e8efe8" stroke="#d5e0d7" stroke-width="1"></circle>
+                    <circle cx="13" cy="13" r="3.5" fill="#d89b45"></circle>
+                    <path d="M8 35 17 24l5 6 12-17 6 22" fill="none" stroke="#183a2d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                TRECKLY
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -37,6 +45,9 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="artikel.html">Artikel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pengiriman.html" title="Ulasan Produk">Ulasan</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="kontak.html">Bantuan & Kontak</a>
@@ -60,27 +71,27 @@
             <span class="badge bg-warning text-dark mb-2 px-3 py-2">CERITA & KOMITMEN KAMI</span>
             <h1 class="fw-bold display-5 mb-2">Tentang TRECKLY</h1>
             <p class="lead mb-0 mx-auto" style="max-width: 680px;">
-                Menghadirkan perlengkapan outdoor yang fungsional, nyaman, dan siap diandalkan di jalur pendakian maupun perkemahan.
+                Your Adventure Starts Here! Petualanganmu Dimulai dari Sini!
             </p>
         </div>
     </header>
 
-    <!-- CERITA BRAND & VISI MISI -->
+    <!-- CERITA BRAND -->
     <section class="py-5">
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6">
-                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=80"
-                         alt="Pendaki dengan perlengkapan outdoor di jalur pegunungan"
+                    <img src="img/toko-outdoor-interior.jpg"
+                         alt="Interior toko outdoor dengan rak jaket, sepatu, dan perlengkapan hiking"
                          class="img-fluid rounded-4 shadow-sm">
                 </div>
                 <div class="col-lg-6">
-                    <h2 class="fw-bold mb-3">Berawal dari Kecintaan pada Jalur Alam</h2>
+                    <h2 class="fw-bold mb-3">Berawal dari Semangat Menjelajah Alam</h2>
                     <p class="text-muted">
-                        <strong>TRECKLY</strong> lahir dari kebutuhan para pegiat alam bebas akan perlengkapan yang tidak hanya kuat menghadapi angin dan hujan di ketinggian, tetapi juga tetap terjangkau untuk pendaki pemula hingga berpengalaman.
+                        <strong>TRECKLY Outdoor</strong> lahir dari kecintaan para pegiat alam bebas terhadap perjalanan, pendakian gunung, camping, dan berbagai aktivitas menjelajah alam terbuka.
                     </p>
                     <p class="text-muted">
-                        Mulai dari tenda, carrier, daypack, hydropack, sepatu hiking, trekking pole, jaket, hingga alat masak lapangan—kami memilih produk dengan standar kualitas yang jelas agar setiap perjalanan terasa lebih aman dan terarah.
+                        Kami hadir sebagai penyedia perlengkapan untuk pecinta alam, traveler, pendaki gunung, maupun masyarakat yang memiliki hobi berpetualang. Mulai dari tenda, carrier, sleeping bag, sepatu hiking, jaket, trekking pole, hingga peralatan memasak—setiap kebutuhan dipilih agar perjalanan terasa lebih aman, nyaman, dan menyenangkan.
                     </p>
                     <div class="row g-3 mt-2">
                         <div class="col-6">
@@ -101,6 +112,75 @@
         </div>
     </section>
 
+    <!-- PROFIL TRECKLY, VISI & MISI -->
+    <section class="py-5 bg-white border-top">
+        <div class="container">
+            <div class="text-center mb-4">
+                <span class="badge bg-success-subtle text-success mb-2 px-3 py-2">PROFIL KAMI</span>
+                <h2 class="fw-bold">Mengenal TRECKLY</h2>
+                <p class="text-muted mx-auto mb-0" style="max-width: 760px;">
+                    Website modern untuk menemukan perlengkapan outdoor yang tepat sebelum memulai petualangan.
+                </p>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7">
+                    <div class="h-100 p-4 rounded-4 bg-light">
+                        <h3 class="h5 fw-bold mb-3">Berangkat dari Semangat Menjelajah</h3>
+                        <p class="text-muted">
+                            TRECKLY Outdoor merupakan website penyedia dan penjualan perlengkapan outdoor yang ditujukan bagi para pecinta alam, pendaki gunung, traveler, serta masyarakat yang memiliki hobi berpetualang. Website ini memudahkan pelanggan menemukan berbagai kebutuhan kegiatan outdoor, mengenali informasi produk, membandingkan kebutuhan, dan melakukan pemesanan dengan lebih mudah serta praktis.
+                        </p>
+                        <p class="text-muted">
+                            TRECKLY mengusung konsep website yang modern, sederhana, dan bernuansa alam dengan dominasi warna hijau untuk memberikan kesan segar, nyaman, dan dekat dengan alam. Pilihan perlengkapan meliputi tenda, carrier, sleeping bag, sepatu hiking, jaket, trekking pole, hingga peralatan memasak di alam terbuka.
+                        </p>
+                        <p class="text-muted mb-0">
+                            TRECKLY hadir sebagai solusi bagi masyarakat yang membutuhkan perlengkapan outdoor berkualitas untuk mendukung pengalaman berpetualang yang lebih aman, nyaman, dan menyenangkan. Bagi kami, petualangan bukan hanya tentang mencapai tujuan, tetapi juga tentang saling menjaga dan menghormati alam.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="h-100 p-4 rounded-4 border shadow-sm">
+                        <div class="mb-4">
+                            <h3 class="h5 fw-bold text-success">
+                                <i class="fa-solid fa-eye me-2"></i>Visi
+                            </h3>
+                            <p class="text-muted mb-0">
+                                Menjadi teman terpercaya bagi para pencinta alam dengan menghadirkan perlengkapan dan informasi yang membantu petualangan berlangsung lebih aman, nyaman, dan bertanggung jawab.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="h5 fw-bold text-success">
+                                <i class="fa-solid fa-bullseye me-2"></i>Misi
+                            </h3>
+                            <ul class="text-muted mb-0 ps-3">
+                                <li class="mb-2">Menyediakan perlengkapan outdoor yang fungsional dan sesuai kebutuhan perjalanan.</li>
+                                <li class="mb-2">Membagikan panduan yang membantu pelanggan mempersiapkan diri dan menggunakan gear dengan tepat.</li>
+                                <li class="mb-2">Memberikan layanan yang ramah, informatif, dan transparan.</li>
+                                <li>Mengajak komunitas menjelajah dengan menghormati alam dan menjaga kebersihan jalur.</li>
+                            </ul>
+                        </div>
+                        <hr class="my-4">
+                        <div class="mb-4">
+                            <h3 class="h5 fw-bold text-success">Arti Nama TRECKLY</h3>
+                            <p class="text-muted mb-0">
+                                Nama <strong>TRECKLY</strong> terinspirasi dari kata <em>Trek</em> atau <em>Trekking</em>, yang berarti perjalanan atau aktivitas menjelajahi alam, khususnya melalui jalur pendakian. Nama ini menggambarkan semangat petualangan, kebebasan menjelajahi alam, dan kesiapan menghadapi berbagai perjalanan.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="h5 fw-bold text-success">Tagline TRECKLY</h3>
+                            <p class="text-muted mb-1">
+                                <strong>"Your Adventure Starts Here!"</strong>
+                            </p>
+                            <p class="text-muted mb-0">
+                                Artinya: <em>Petualanganmu Dimulai dari Sini!</em> Tagline ini menggambarkan bahwa TRECKLY menjadi tempat bagi pelanggan untuk mempersiapkan segala kebutuhan sebelum mendaki gunung, camping, maupun menjalankan aktivitas outdoor lainnya.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- NILAI UTAMA TRECKLY -->
     <section class="py-5 bg-white border-top">
         <div class="container">
@@ -111,8 +191,7 @@
             <div class="row g-4">
                 <div class="col-md-4">
                     <div class="card value-card p-4 h-100 shadow-sm">
-                        <div class="text-success mb-3"><i class="fa-solid fa-mountain fa-2x"></i></div>
-                        <h5 class="fw-bold">Siap di Medan Nyata</h5>
+                        <h5 class="fw-bold"><i class="fa-solid fa-mountain-sun text-success me-2"></i>Siap di Medan Nyata</h5>
                         <p class="text-muted small mb-0">
                             Kami mengutamakan bahan yang tahan gesekan, jahitan rapi, serta fungsi yang benar-benar terpakai saat di lapangan.
                         </p>
@@ -120,8 +199,7 @@
                 </div>
                 <div class="col-md-4">
                     <div class="card value-card p-4 h-100 shadow-sm">
-                        <div class="text-success mb-3"><i class="fa-solid fa-leaf fa-2x"></i></div>
-                        <h5 class="fw-bold">Etika Alam & Leave No Trace</h5>
+                        <h5 class="fw-bold"><i class="fa-solid fa-leaf text-success me-2"></i>Etika Alam & Leave No Trace</h5>
                         <p class="text-muted small mb-0">
                             Kami mendorong budaya berpetualang yang bertanggung jawab—membawa turun sampah dan menjaga kelestarian jalur pendakian.
                         </p>
@@ -129,8 +207,7 @@
                 </div>
                 <div class="col-md-4">
                     <div class="card value-card p-4 h-100 shadow-sm">
-                        <div class="text-success mb-3"><i class="fa-solid fa-handshake-angle fa-2x"></i></div>
-                        <h5 class="fw-bold">Transparan & Ramah Konsultasi</h5>
+                        <h5 class="fw-bold"><i class="fa-solid fa-comments text-success me-2"></i>Transparan & Ramah Konsultasi</h5>
                         <p class="text-muted small mb-0">
                             Harga jelas di katalog dan tim siap membantu mencocokkan gear dengan tinggi badan, durasi trip, serta budget kamu.
                         </p>
@@ -140,14 +217,34 @@
         </div>
     </section>
 
-    <!-- FOOTER LENGKAP DENGAN SOSMED -->
+    <section class="py-5 section-surface">
+        <div class="container">
+            <div class="about-cta p-4 p-md-5 rounded-4 text-center">
+                <span class="section-kicker">MULAI PETUALANGANMU</span>
+                <h2 class="section-title mt-2 mb-2">Temukan gear yang siap menemani perjalananmu</h2>
+                <p class="text-muted mb-4">Jelajahi pilihan perlengkapan outdoor atau konsultasikan kebutuhanmu bersama tim TRECKLY.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="katalog.html" class="btn btn-forest">Jelajahi Katalog <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    <a href="kontak.html" class="btn btn-outline-success rounded-pill px-4">Hubungi Kami</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
     <footer class="footer pt-5 pb-4 mt-5">
         <div class="container">
             <div class="row g-4 pb-4 border-bottom border-light border-opacity-25">
                 <div class="col-md-5">
-                    <h5 class="fw-bold text-white mb-2">
-                        <i class="fa-solid fa-mountain-sun me-2 text-warning"></i>TRECKLY
+                    <h5 class="brand-lockup fw-bold text-white mb-2">
+                        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                            <circle cx="24" cy="24" r="22" fill="#e8efe8" stroke="#d5e0d7" stroke-width="1"></circle>
+                            <circle cx="13" cy="13" r="3.5" fill="#d89b45"></circle>
+                            <path d="M8 35 17 24l5 6 12-17 6 22" fill="none" stroke="#183a2d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        TRECKLY
                     </h5>
+                    <p class="small fw-bold text-warning mb-2">"Your Adventure Starts Here!"</p>
                     <p class="small mb-0">
                         Perlengkapan outdoor, pendakian gunung, dan camping untuk menemani setiap langkah petualanganmu di alam bebas.
                     </p>
@@ -163,18 +260,22 @@
                     </ul>
                 </div>
                 <div class="col-md-4">
-                    <h6 class="fw-bold text-white mb-2">Ikuti Sosial Media TRECKLY</h6>
-                    <p class="small opacity-75 mb-3">Update stok gear terbaru, tips naik gunung, dan promo menarik.</p>
-                    <div class="d-flex gap-2">
-                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok TRECKLY" title="TikTok">
-                            <i class="fa-brands fa-tiktok"></i>
+                    <h6 class="fw-bold text-white mb-3">Sosial Media & WhatsApp</h6>
+                    <div class="footer-socials mb-3">
+                        <div class="footer-social-item">
+                            <span class="social-btn" aria-hidden="true"><i class="fa-brands fa-tiktok"></i></span>
+                            <span>@trecklyoutdoor</span>
+                        </div>
+                        <div class="footer-social-item">
+                            <span class="social-btn" aria-hidden="true"><i class="fa-brands fa-instagram"></i></span>
+                            <span>@trecklyoutdoor</span>
+                        </div>
+                    </div>
+                    <div class="footer-whatsapp">
+                        <a href="https://wa.me/6285602919369" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp TRECKLY" title="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
                         </a>
-                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram TRECKLY" title="Instagram">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook TRECKLY" title="Facebook">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
+                        <span>+62 856-0291-9369</span>
                     </div>
                 </div>
             </div>
